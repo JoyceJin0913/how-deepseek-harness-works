@@ -94,7 +94,7 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 | 05 | [会话日志](./docs/05-session-log.md) ✅ | 事件溯源、SessionEventMap、surface、deriveMessages、fork/resume |
 | 06 | [系统提示词组装](./docs/06-system-prompt.md) ✅ | prompt sections、工具 schema 组装 |
 | 07 | [工具系统](./docs/07-tool-system.md) ✅ | ToolDefinition、defineTool DSL、带把关执行流水线 |
-| 08 | 持久化 | SessionPersistence seam、JSONL、崩溃恢复、格式迁移 |
+| 08 | [持久化](./docs/08-persistence.md) ✅ | SessionPersistence seam、JSONL、崩溃恢复、格式迁移 |
 | 09 | 上下文工程 | compaction、tool-result pruning、token-meter、spill |
 | 10 | 跨会话上下文 | session-reference、session-title、session-query、feedback |
 | 11 | 能力 seam 全景 | fs / shell / subprocess / terminal / lsp / ptc-runtime |
@@ -111,7 +111,7 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 | 22 | 可观测性 | otel、session-telemetry、product-telemetry |
 | 23 | 动手：写一个 DSH 插件 | 工具定义、skill、bundle、配置 |
 
-> 已完成：第 1、2、3、4、5、6、7 章。其余逐章推进中。
+> 已完成：第 1、2、3、4、5、6、7、8 章。其余逐章推进中。
 
 ## 📊 关键数据
 
