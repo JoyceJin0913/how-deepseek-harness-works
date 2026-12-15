@@ -12,6 +12,8 @@ GitHub 仓库的简介只有一句话：
 
 > **DeepSeek Harness: Everything is a Plugin.**
 
+（**DeepSeek Harness：一切皆插件。**）
+
 官方架构文档开篇（`architecture.md`）这样定义它的框架与主张：
 
 > Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context. **Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration.**
@@ -79,6 +81,8 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 
 > A turn flows through the six packages in one loop: the driver in `agent-loop` claims a queued prompt, opens a turn on the session log (`ctx.sessions`), assembles the request prefix through `system-prompt` (`ctx.systemPrompt`) and derives history from the log, streams the model response through the LLM seam, dispatches tool calls through the tool registry (`ctx.tools`), and appends every model-visible fact back onto the log before the next step derives from it.
 
+（一次 turn 流经六个包的一条循环：`agent-loop` 的驱动器领取一条排队提示词 → 在会话日志上开一轮 → 通过 `system-prompt` 组装请求前缀并从日志推导历史 → 通过 LLM seam 流式请求 → 通过工具注册表分派工具调用 → 在下一步推导前把每个模型可见事实追加回日志。）
+
 核心包表（`architecture.md`）：
 
 | 包 | 职责 | `ctx` 键 |
@@ -94,6 +98,8 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 `core.md` 还点出一个结构性约束：**扩展插件依赖 `agent`（接口），从不依赖 `agent-loop`（具体实现），所以循环保持可替换**：
 
 > `agent-loop` is the one concrete implementation of the public `Agent` contract ... Extension plugins depend on `agent` — including when they need the initiating Agent — and never on `agent-loop` directly, so the loop stays swappable.
+
+（`agent-loop` 是公开 `Agent` 契约的唯一具体实现……扩展插件依赖 `agent`——包括在需要发起 Agent 时——而从不直接依赖 `agent-loop`，所以循环保持可替换。）
 
 ### 4. 事件：三个域
 

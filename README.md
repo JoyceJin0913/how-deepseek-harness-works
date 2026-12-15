@@ -59,11 +59,15 @@ graph TB
 
 > **There is no privileged core to patch**: you extend dsh by mounting a plugin beside the others, and registrations are effects that unwind when their plugin unloads.
 
+（**不存在需要打补丁的特权内核**：你扩展 dsh 的方式，是把插件挂载到其他插件旁边；各项注册都是副作用，会在其插件卸载时撤销。）
+
 连 agent loop 都是插件——`agent-loop` 只是 `Agent` 接口的一个实现，扩展插件只依赖 `agent` 接口、从不依赖 `agent-loop` 实现，所以循环保持可替换。
 
 ### 上下文怎么处理？—— 事件溯源，而非提炼
 
 > A `Session` is an append-only log of typed `SessionEvent`s — the single source of truth... The LLM message history is *derived* from the log, never stored separately.
+
+（`Session` 是类型化 `SessionEvent` 的**只追加日志**——唯一真源……LLM 消息历史是从日志**派生**的，从不单独存储。）
 
 铁律是「**模型可见即已记录**」（Model-visible means logged）：每个模型请求都能从日志重建。没有 Codex 那样的「后台提炼记忆文件」，模型历史就是 `deriveMessages()` 实时投影，太长了靠可选的 compaction 把一段 surface 换成摘要节点。
 
