@@ -1,0 +1,114 @@
+<div align="center">
+
+# How DeepSeek Harness Works
+
+**DeepSeek Harness 架构学习笔记 — 深度拆解「Everything is a Plugin」**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![Source: TypeScript](https://img.shields.io/badge/Source-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+[![Docs](https://img.shields.io/badge/Docs-1_chapter-orange?style=flat-square)](#专题深入)
+
+</div>
+
+> ⚖️ **声明 / Disclaimer**：本项目是基于 **DeepSeek Harness 开源源码（MIT 协议）与官方文档**的教育性架构分析。DSH 是开源项目，因此本文所有结论都直接引用真实源码与官方文档（`docs/architecture.md`、`docs/subsystems/*`），**不涉及逆向、不依赖泄露快照、不保证与未来版本完全一致**。文中「原文」均指官方文档原句。
+
+DeepSeek Harness（DSH）是 DeepSeek 官方的 **Agent 框架（Harness）**，而不是一个写死的 Agent CLI。它的核心主张就是仓库简介那句话：**Everything is a Plugin**（一切皆插件）。
+
+与 Claude Code、Codex 这类「单体 Agent」最大的不同是：DSH **没有特权内核**——模型适配器、工具注册表、会话日志、甚至 agent loop 本身都是插件，都能从配置里替换。理解它，等于理解「一个可组合、可扩展的 Agent 运行时」该怎么设计。
+
+## 🏗️ 系统架构
+
+```mermaid
+graph TB
+    Entry[profile / bundle / patch 组合] --> Tree[Cordis 插件树]
+    Tree --> Session[core/session 事件日志]
+    Tree --> Agent[core/agent + agent-loop]
+    Tree --> Tools[core/tools 工具注册表]
+    Tree --> LLM[llm/llm 适配器 seam]
+    Tree --> Seams[能力 seam：fs/sandbox/approval/shell/…]
+
+    Agent --> Session
+    Agent --> Tools
+    Agent --> LLM
+
+    Tools --> Pipeline[带把关执行流水线]
+    Pipeline --> Approve[ctx.approval]
+    Pipeline --> Sandbox[ctx.sandbox]
+
+    Session --> Derive[deriveMessages 投影]
+    Derive --> LLM
+    Session --> Persist[SessionPersistence seam / JSONL]
+```
+
+## 🤔 这份源码为什么值得研究？
+
+大多数 AI Agent 项目要么是「学术 demo」，要么是「闭源黑盒」。DSH 是第三种：**开源、可逐行读源码、且架构主张极端清晰**（无特权内核、一切皆插件）。它回答的问题比「怎么调一个 LLM」更深一层：
+
+- 一个 Agent 框架怎么让「循环、工具、记忆、安全」全部可替换？
+- 上下文怎么管理？—— DSH 的答案是**事件溯源**：会话日志是唯一真源，模型历史实时投影（`deriveMessages`），不搞后台提炼。
+- 怎么让用户安全地放行真实操作？—— 沙箱、审批、凭据、文件门，全是独立 seam。
+- 怎么组织一个上百包的 monorepo，还保持核心只有 6 个包？
+
+## 🔍 从源码中发现的关键设计
+
+> 以下内容均来自对开源源码与官方文档的直接阅读，每条结论有出处。
+
+### 为什么说「没有特权内核」？
+
+官方架构文档原话：
+
+> **There is no privileged core to patch**: you extend dsh by mounting a plugin beside the others, and registrations are effects that unwind when their plugin unloads.
+
+连 agent loop 都是插件——`agent-loop` 只是 `Agent` 接口的一个实现，扩展插件只依赖 `agent` 接口、从不依赖 `agent-loop` 实现，所以循环保持可替换。
+
+### 上下文怎么处理？—— 事件溯源，而非提炼
+
+> A `Session` is an append-only log of typed `SessionEvent`s — the single source of truth... The LLM message history is *derived* from the log, never stored separately.
+
+铁律是「**模型可见即已记录**」（Model-visible means logged）：每个模型请求都能从日志重建。没有 Codex 那样的「后台提炼记忆文件」，模型历史就是 `deriveMessages()` 实时投影，太长了靠可选的 compaction 把一段 surface 换成摘要节点。
+
+### 怎么保证安全？—— 全链路 seam，而非单一防线
+
+DSH 的安全不是一条「确认框」，而是贯穿执行链路的独立能力：沙箱（进程约束）、审批（一次性用户批准）、凭据（配置里只存引用不存值）、文件门（`fs/*` 事件 + 写前读校验）、作用域隔离（`agent.ctx` / `isolate`）。每个都是可替换 provider。
+
+### 怎么组织扩展？—— profile / bundle / patch
+
+一个运行中的 `dsh` 是一棵插件树，由启动时按序叠加的层组合而成：
+
+```
+profile 的有序 bundles → cordis.patch.yml → home patch → --patch overlay
+```
+
+任何一行都能被你的 patch 替换。`dsh --profile web --dump-config` 打印最终树。
+
+## 📚 专题深入
+
+| # | 文档 | 你会了解到 |
+|---|------|-----------|
+| 1 | [概述](./docs/01-overview.md) | DSH 是什么（Everything is a Plugin）、技术选型、6 条核心机制、数据流全景、启动流程 |
+
+> 其余章节规划中（共 21 章）：Cordis 插件模型、组合系统、Agent 循环、会话日志、持久化、工具系统、系统提示词、能力 seam、安全、上下文工程、子代理、跨会话上下文、技能、MCP、Web 客户端、桌面应用、工作流、配置、可观测性、插件开发实践。逐章推进中。
+
+## 📊 关键数据
+
+| 指标 | 数值 |
+|------|------|
+| 版本 | 0.2.2-rc.5（分析基准） |
+| 许可证 | MIT（开源） |
+| 运行环境 | Node.js `>=24.9.0` |
+| 语言 | TypeScript |
+| 内置 profile | 5 种（web / headless / sdk / sdk-minimal / acp） |
+| 核心包 | 6 个（session / system-prompt / tools / agent / agent-loop / scope） |
+| 能力 seam | llm / fs / shell / terminals / sandbox / approval / credentials / compaction / sessionPersistence / subagent / jobs / workflow … |
+
+## 🎯 谁应该读这个？
+
+| 你是 | 你能获得 |
+|------|---------|
+| 想做 AI Agent 框架的开发者 | 一个「无特权内核、一切皆插件」的架构参考 |
+| DSH 用户 / 插件作者 | 理解它为什么这样工作，学会写插件、组合 profile |
+| 对 Agent 架构感兴趣的人 | 事件溯源会话日志、能力 seam 等生产级设计 |
+
+## 📄 License
+
+MIT
