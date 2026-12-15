@@ -83,11 +83,35 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 
 ## 📚 专题深入
 
-| # | 文档 | 你会了解到 |
-|---|------|-----------|
-| 1 | [概述](./docs/01-overview.md) | DSH 是什么（Everything is a Plugin）、技术选型、6 条核心机制、数据流全景、启动流程 |
+> 组织逻辑：**地基 → 核心脊柱 → 持久化与上下文 → 能力与安全 → 扩展 → 多 Agent 与编排 → 运行载体 → 可观测性与实践**。DSH 是「无特权内核、一切皆插件」，所以从「怎么把它搭起来」开始，再进核心循环，最后落到「怎么写插件」。
 
-> 其余章节规划中（共 21 章）：Cordis 插件模型、组合系统、Agent 循环、会话日志、持久化、工具系统、系统提示词、能力 seam、安全、上下文工程、子代理、跨会话上下文、技能、MCP、Web 客户端、桌面应用、工作流、配置、可观测性、插件开发实践。逐章推进中。
+| # | 章节 | 你会了解到 |
+|---|------|-----------|
+| 01 | [概述](./docs/01-overview.md) ✅ | 定位、技术栈、6 条核心机制、数据流全景 |
+| 02 | Cordis：插件框架 | 服务 / 类型化事件 / 可逆副作用 / context |
+| 03 | 组合系统 | profile / bundle / patch 怎么拼出一棵插件树 |
+| 04 | Agent 循环 | turn / step 生命周期、inbox、取消与错误恢复 |
+| 05 | 会话日志 | 事件溯源、SessionEventMap、surface、deriveMessages、fork/resume |
+| 06 | 系统提示词组装 | prompt sections、工具 schema 组装 |
+| 07 | 工具系统 | ToolDefinition、defineTool DSL、带把关执行流水线 |
+| 08 | 持久化 | SessionPersistence seam、JSONL、崩溃恢复、格式迁移 |
+| 09 | 上下文工程 | compaction、tool-result pruning、token-meter、spill |
+| 10 | 跨会话上下文 | session-reference、session-title、session-query、feedback |
+| 11 | 能力 seam 全景 | fs / shell / subprocess / terminal / lsp / ptc-runtime |
+| 12 | 安全 | sandbox、approval、credentials、文件门 |
+| 13 | 配置与凭据 | settings、credentials（引用不存值）、configuration |
+| 14 | 技能系统 | skill 发现优先级、加载、模型侧调用 |
+| 15 | MCP 与外部集成 | mcp-client、web、webhook |
+| 16 | 命令与动态扩展 | commands、extensions |
+| 17 | 子代理与 fork | subagent seam、fork 边界、scope 隔离 |
+| 18 | 多 Agent 协作 | agent-team、isolate、作用域 |
+| 19 | 目标·计划·调度 | goal、plan、schedule、todo |
+| 20 | 工作流与后台任务 | workflow、jobs |
+| 21 | Web 客户端与桌面 | web-client、slots、Electron Host |
+| 22 | 可观测性 | otel、session-telemetry、product-telemetry |
+| 23 | 动手：写一个 DSH 插件 | 工具定义、skill、bundle、配置 |
+
+> 已完成：第 1 章。其余逐章推进中。
 
 ## 📊 关键数据
 
