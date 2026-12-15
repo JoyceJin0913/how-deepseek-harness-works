@@ -90,7 +90,7 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 | 01 | [概述](./docs/01-overview.md) ✅ | 定位、技术栈、6 条核心机制、数据流全景 |
 | 02 | [Cordis：插件框架](./docs/02-cordis.md) ✅ | 服务 / 类型化事件 / 可逆副作用 / context |
 | 03 | [组合系统](./docs/03-composition.md) ✅ | profile / bundle / patch 怎么拼出一棵插件树 |
-| 04 | Agent 循环 | turn / step 生命周期、inbox、取消与错误恢复 |
+| 04 | [Agent 循环](./docs/04-agent-loop.md) ✅ | turn / step 生命周期、inbox、取消与错误恢复 |
 | 05 | 会话日志 | 事件溯源、SessionEventMap、surface、deriveMessages、fork/resume |
 | 06 | 系统提示词组装 | prompt sections、工具 schema 组装 |
 | 07 | 工具系统 | ToolDefinition、defineTool DSL、带把关执行流水线 |
@@ -111,7 +111,7 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 | 22 | 可观测性 | otel、session-telemetry、product-telemetry |
 | 23 | 动手：写一个 DSH 插件 | 工具定义、skill、bundle、配置 |
 
-> 已完成：第 1、2、3 章。其余逐章推进中。
+> 已完成：第 1、2、3、4 章。其余逐章推进中。
 
 ## 📊 关键数据
 
