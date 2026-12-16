@@ -108,14 +108,14 @@ profile 的有序 bundles → cordis.patch.yml → home patch → --patch overla
 | 15 | Part 4 · 扩展 | MCP 与外部集成 | mcp-client、web、webhook |
 | 16 | Part 4 · 扩展 | 命令与动态扩展 | commands、extensions |
 | 17 | Part 5 · 多 Agent 与编排 | 子代理与 fork | subagent seam、fork 边界、scope 隔离 |
-| 18 | Part 5 · 多 Agent 与编排 | 多 Agent 协作 | agent-team、isolate、作用域 |
+| 18 | Part 5 · 多 Agent 与编排 | [多 Agent 协作](./docs/18-agent-team.md) ✅ | scope、isolate、子代理树、agent-team |
 | 19 | Part 5 · 多 Agent 与编排 | 目标·计划·调度 | goal、plan、schedule、todo |
 | 20 | Part 6 · 运行载体 | 工作流与后台任务 | workflow、jobs |
 | 21 | Part 6 · 运行载体 | Web 客户端与桌面 | web-client、slots、Electron Host |
 | 22 | Part 7 · 可观测性与实践 | 可观测性 | otel、session-telemetry、product-telemetry |
 | 23 | Part 7 · 可观测性与实践 | 动手：写一个 DSH 插件 | 工具定义、skill、bundle、配置 |
 
-> 已完成：第 1、2、3、4、5、6、7、8、9、10 章。其余逐章推进中。
+> 已完成：第 1、2、3、4、5、6、7、8、9、10、18 章。其余逐章推进中。
 
 ## 📊 关键数据
 
